@@ -1,18 +1,3 @@
-export function Person({ x, y, shirt }: { x: number; y: number; shirt: string }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <path d="M-55 130q0-85 55-85t55 85z" fill={shirt} />
-      <circle r="42" fill="#c98b62" />
-      <path d="M-44-4a44 44 0 0 1 88 0q-44-22-88 0z" fill="#3b2418" />
-      <g className="anim-blink" fill="#3b2418">
-        <circle cx="-14" cy="6" r="4" />
-        <circle cx="14" cy="6" r="4" />
-      </g>
-      <path d="M-15 22q15 13 30 0" fill="none" stroke="#3b2418" strokeWidth="4" strokeLinecap="round" />
-    </g>
-  );
-}
-
 export function Cab() {
   return (
     <g>

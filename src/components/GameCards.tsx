@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import type { Game } from "@/lib/catalog";
+import type { ArtKind, Game } from "@/lib/catalog";
 import { CardArt } from "./art/Art";
 
 export function GameCards({ games }: { games: Game[] }) {
@@ -9,7 +10,13 @@ export function GameCards({ games }: { games: Game[] }) {
         const body = (
           <>
             <div className={`relative ${g.href ? "" : "grayscale-[60%]"}`}>
-              <CardArt kind={g.art} />
+              {g.art.startsWith("/") ? (
+                <div className="relative aspect-video">
+                  <Image src={g.art} alt="" fill sizes="(min-width: 1280px) 20vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                </div>
+              ) : (
+                <CardArt kind={g.art as ArtKind} />
+              )}
               {!g.href && (
                 <span className="absolute right-2 top-2 rounded-full bg-white px-3 py-1 text-xs font-bold text-violet-700">
                   Coming soon

@@ -2,10 +2,11 @@ import type { Progress } from "./progress";
 
 export const MISSION_COUNT = 3;
 
-export type ArtKind = "coffee" | "reply" | "talk" | "call" | "fix";
+export type ArtKind = "reply" | "talk" | "fix";
 
 export type Game = {
-  art: ArtKind;
+  /** A drawn card, or the path of a picture in public/. */
+  art: ArtKind | `/${string}`;
   icon: string;
   title: string;
   tagline: string;
@@ -14,11 +15,11 @@ export type Game = {
 };
 
 export const games: Game[] = [
-  { art: "coffee", icon: "☕", title: "Real Life Simulator", tagline: "Order, ask, explore!", href: "/mission/cafe-01" },
-  { art: "talk", icon: "👥", title: "Talk to Anyone", tagline: "Chat on your cab ride!", href: "/mission/cab-01" },
-  { art: "call", icon: "📞", title: "Phone Call Panic", tagline: "Handle the call!", href: "/mission/home-01" },
-  { art: "reply", icon: "💬", title: "Reply Like a Pro", tagline: "Smart replies!" },
-  { art: "fix", icon: "✅", title: "Fix My English", tagline: "Find & correct!" },
+  { art: "/art/coffee-shop.webp", icon: "☕", title: "Real Life Simulator", tagline: "Order, ask, explore!", href: "/mission/cafe-01" },
+  { art: "/art/chat-scene.webp", icon: "👥", title: "Talk to Anyone", tagline: "Chat on your cab ride!", href: "/mission/cab-01" },
+  { art: "/art/phone-call.webp", icon: "📞", title: "Phone Call Panic", tagline: "Handle the call!", href: "/mission/home-01" },
+  { art: "/art/reply-like-a-pro.webp", icon: "💬", title: "Reply Like a Pro", tagline: "Smart replies!" },
+  { art: "/art/fix-my-english.webp", icon: "✅", title: "Fix My English", tagline: "Find & correct!" },
 ];
 
 export const badges: { icon: string; title: string; how: string; earned: (p: Progress) => boolean }[] = [

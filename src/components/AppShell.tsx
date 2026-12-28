@@ -3,9 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import logo from "@/assets/logo.png";
+import { resumeMusic, setMusicLevel } from "@/lib/music";
 import { useProgress } from "@/lib/progress";
+import { useSettings, VOLUMES } from "@/lib/settings";
 import { Cat } from "./art/Art";
 
 const tabs = [
@@ -45,7 +47,21 @@ function ActiveTabs() {
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { streak, level, name } = useProgress();
+  const { avatar, music } = useSettings();
   const router = useRouter();
+
+  useEffect(() => {
+    setMusicLevel(VOLUMES.find((v) => v.value === music)?.level ?? 0);
+  }, [music]);
+
+  useEffect(() => {
+    window.addEventListener("pointerdown", resumeMusic);
+    window.addEventListener("keydown", resumeMusic);
+    return () => {
+      window.removeEventListener("pointerdown", resumeMusic);
+      window.removeEventListener("keydown", resumeMusic);
+    };
+  }, []);
   const nav = (
     <Suspense fallback={<Tabs path="" />}>
       <ActiveTabs />
@@ -102,7 +118,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             aria-label="Your profile"
             className="grid size-11 shrink-0 place-items-center rounded-full bg-violet-200 text-lg font-black text-violet-800 ring-2 ring-white"
           >
-            {name ? name[0].toUpperCase() : "🙂"}
+            {avatar || (name ? name[0].toUpperCase() : "🙂")}
           </Link>
         </header>
         <main className="w-full flex-1 p-4 pb-28 lg:px-7 lg:pb-7">{children}</main>

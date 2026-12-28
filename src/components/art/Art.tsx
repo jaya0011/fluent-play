@@ -88,17 +88,15 @@ const Phone = ({ fill }: { fill: string }) => (
 );
 
 const sky: Record<ArtKind, [string, string]> = {
-  coffee: ["#ffe1b8", "#f3a76a"],
   reply: ["#c4e4ff", "#a9b8ff"],
   talk: ["#c7a8ff", "#ff9fc8"],
-  call: ["#ffd59a", "#c99be8"],
   fix: ["#dcebb4", "#f4c98a"],
 };
 
 export function CardArt({ kind }: { kind: ArtKind }) {
   const [top, bottom] = sky[kind];
   return (
-    <svg viewBox="0 0 300 180" className="block aspect-[5/3] w-full" preserveAspectRatio="xMidYMid slice" aria-hidden>
+    <svg viewBox="0 0 300 180" className="block aspect-video w-full" preserveAspectRatio="xMidYMid slice" aria-hidden>
       <defs>
         <linearGradient id={`bg-${kind}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor={top} />
@@ -106,18 +104,6 @@ export function CardArt({ kind }: { kind: ArtKind }) {
         </linearGradient>
       </defs>
       <rect width="300" height="180" fill={`url(#bg-${kind})`} />
-      {kind === "coffee" && (
-        <>
-          <rect x="60" y="45" width="180" height="135" fill="#fbe8cd" />
-          <rect x="85" y="16" width="130" height="34" rx="6" fill="#8a5a3b" />
-          <text x="150" y="40" textAnchor="middle" fontSize="22" fontWeight="bold" fill="#fff3d6">COFFEE</text>
-          <path d="M60 58h180v18q-15 14-30 0-15 14-30 0-15 14-30 0-15 14-30 0-15 14-30 0-15 14-30 0z" fill="#e0624f" />
-          <rect x="85" y="90" width="70" height="55" fill="#8fc9d9" />
-          <circle cx="215" cy="112" r="24" fill="#4a2c24" />
-          <path d="M180 180q0-48 35-48t35 48z" fill="#3f7fd6" />
-          <rect x="180" y="122" width="16" height="28" rx="3" fill="#2c2a4a" />
-        </>
-      )}
       {kind === "reply" && (
         <>
           <Phone fill="#eef2ff" />
@@ -139,16 +125,6 @@ export function CardArt({ kind }: { kind: ArtKind }) {
           <circle cx="201" cy="86" r="6" fill="#5de0f0" /><circle cx="229" cy="86" r="6" fill="#5de0f0" />
           <path d="M180 180q0-52 35-52t35 52z" fill="#eef2ff" />
           <rect x="160" y="70" width="14" height="34" rx="7" fill="#7c55e0" /><rect x="256" y="70" width="14" height="34" rx="7" fill="#7c55e0" />
-        </>
-      )}
-      {kind === "call" && (
-        <>
-          <Phone fill="#3b3d7a" />
-          <text x="150" y="70" textAnchor="middle" fontSize="13" fill="#fff">Incoming</text>
-          <text x="150" y="88" textAnchor="middle" fontSize="13" fill="#fff">Call...</text>
-          <circle cx="128" cy="140" r="17" fill="#35c46a" /><circle cx="172" cy="140" r="17" fill="#f0525a" />
-          <text x="128" y="146" textAnchor="middle" fontSize="16">📞</text>
-          <path d="M28 45h50v30H50l-12 10z" fill="#ffb347" /><path d="M224 90h52v32h-36l-12 10z" fill="#ff7b93" />
         </>
       )}
       {kind === "fix" && (

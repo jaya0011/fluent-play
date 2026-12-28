@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, useSyncExternalStore } from "react";
+import { duckMusic } from "@/lib/music";
 
 type Recognition = {
   lang: string;
@@ -40,11 +41,15 @@ export function MicButton({ onText }: { onText: (text: string) => void }) {
     r.lang = "en-IN";
     r.interimResults = true;
     r.onresult = (e) => onText(Array.from(e.results, (result) => result[0].transcript).join(""));
-    r.onend = () => setListening(false);
+    r.onend = () => {
+      duckMusic("mic", false);
+      setListening(false);
+    };
     r.onerror = (e) => setProblem(e.error === "not-allowed" ? "Microphone is blocked" : "Could not hear you");
     current.current = r;
     setProblem("");
     setListening(true);
+    duckMusic("mic", true);
     r.start();
   }
 

@@ -49,3 +49,17 @@ body {
 @media (prefers-reduced-motion: reduce) {
   [class*="anim-"] { animation: none !important; }
 }
+
+/* Custom scrollbars: Chrome, Edge and Safari */
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-button { display: none; }
+  ::-webkit-scrollbar-thumb { background: #c4b5fd; border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #8b5cf6; }
+}
+
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: #c4b5fd transparent; }
+}
