@@ -11,7 +11,7 @@ export type Attempt = {
   status: "playing" | "finished";
 };
 
-const url = process.env.SUPABASE_URL;
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.SUPABASE_SECRET_KEY;
 const db = url && key ? createClient(url, key, { auth: { persistSession: false } }) : null;
 

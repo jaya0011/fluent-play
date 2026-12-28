@@ -7,7 +7,7 @@ A game for practising everyday English. See [PLAN.md](PLAN.md).
     npm install
     npm run dev
 
-Open http://localhost:3000.
+Open http://localhost:5000.
 
 Without any keys, the game uses a scripted cashier and keeps progress in memory.
 
