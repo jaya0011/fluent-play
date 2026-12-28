@@ -16,12 +16,18 @@ export default async function MissionPage({ params }: PageProps<"/mission/[id]">
 
   return (
     <div className="flex flex-col gap-4">
-      <div>
-        <Link href={type ? `/games/${type.slug}` : "/"} className="text-sm text-stone-600 hover:underline">
-          ← {type?.title ?? "Home"}
+      <div className="flex items-center gap-3">
+        <Link
+          href={type ? `/games/${type.slug}` : "/"}
+          aria-label={`Back to ${type?.title ?? "Home"}`}
+          className="grid size-11 shrink-0 place-items-center rounded-full border border-violet-100 bg-white text-xl font-bold text-violet-700 shadow-sm hover:bg-violet-100"
+        >
+          ←
         </Link>
-        <h1 className="text-2xl font-bold">{mission.title}</h1>
-        <p className="text-stone-600">{mission.brief}</p>
+        <div className="min-w-0">
+          <h1 className="text-2xl font-black leading-tight">{mission.title}</h1>
+          <p className="text-sm text-indigo-800">{mission.brief}</p>
+        </div>
       </div>
       <Play
         key={mission.id}
@@ -29,6 +35,7 @@ export default async function MissionPage({ params }: PageProps<"/mission/[id]">
         scene={mission.scene}
         nextId={mission.next}
         characterName={mission.character.name}
+        characterRole={mission.character.role}
         opening={mission.opening}
         goals={mission.goals.map(({ id, label, example }) => ({ id, label, example }))}
         hint={mission.hintHindi}

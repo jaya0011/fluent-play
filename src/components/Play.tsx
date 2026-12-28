@@ -14,6 +14,7 @@ type Props = {
   scene: SceneName;
   nextId?: string;
   characterName: string;
+  characterRole: string;
   opening: string;
   goals: { id: string; label: string; example: string }[];
   hint: string;
@@ -37,7 +38,7 @@ async function post(url: string, body: object) {
   return data;
 }
 
-export function Play({ missionId, scene, nextId, characterName, opening, goals, hint }: Props) {
+export function Play({ missionId, scene, nextId, characterName, characterRole, opening, goals, hint }: Props) {
   const [lines, setLines] = useState<Line[]>([{ mine: false, text: opening }]);
   const [text, setText] = useState("");
   const [attemptId, setAttemptId] = useState<string>();
@@ -94,11 +95,11 @@ export function Play({ missionId, scene, nextId, characterName, opening, goals, 
     });
 
   return (
-    <div className="grid items-start gap-4 lg:grid-cols-[3fr_2fr]">
+    <div className="grid gap-4 lg:h-[calc(100dvh-11rem)] lg:min-h-[35rem] lg:grid-cols-[3fr_2fr] lg:grid-rows-[minmax(0,1fr)]">
       {travelling && nextId && <Travel to={nextId} onArrive={() => router.push(`/mission/${nextId}`)} />}
 
-      <div className="flex flex-col gap-3">
-        <div className="relative overflow-hidden rounded-2xl shadow-md">
+      <div className="flex min-h-0 flex-col gap-3 lg:overflow-y-auto">
+        <div className="relative shrink-0 overflow-hidden rounded-2xl shadow-md">
           <Scene name={scene} goalsMet={goalsMet} done={done} />
           {reaction && (
             <p
@@ -109,24 +110,50 @@ export function Play({ missionId, scene, nextId, characterName, opening, goals, 
             </p>
           )}
         </div>
-        <ul className="flex flex-wrap gap-2 text-sm">
-          {goals.map((g) => {
-            const met = goalsMet.includes(g.id);
-            return (
-              <li
-                key={g.id}
-                className={`rounded-full border px-3 py-1 ${met ? "border-green-600 bg-green-100 text-green-900" : "border-stone-300 bg-white"}`}
-              >
-                {met ? "✓ " : "○ "}
-                {g.label}
-              </li>
-            );
-          })}
-        </ul>
+        <section className="flex flex-1 shrink-0 flex-col gap-2 rounded-2xl border border-violet-100 bg-white p-3 shadow-md">
+          <div className="flex items-center justify-between px-1">
+            <h2 className="font-black">🎯 Your goals</h2>
+            <p className="rounded-full bg-violet-100 px-3 py-1 text-xs font-bold text-violet-800">
+              {goalsMet.length} of {goals.length} done
+            </p>
+          </div>
+          <ol className="flex flex-1 flex-col gap-2 sm:flex-row">
+            {goals.map((g, i) => {
+              const met = goalsMet.includes(g.id);
+              return (
+                <li
+                  key={g.id}
+                  className={`flex flex-1 items-center gap-3 rounded-xl border px-3 py-2 sm:flex-col sm:justify-center sm:gap-2 sm:text-center ${met ? "border-emerald-300 bg-emerald-50 text-emerald-900" : "border-violet-100 bg-violet-50/60"}`}
+                >
+                  <span className={`grid size-8 shrink-0 place-items-center rounded-full text-sm font-black text-white ${met ? "bg-emerald-500" : "bg-violet-500"}`}>
+                    {met ? "✓" : i + 1}
+                  </span>
+                  <span className="min-w-0 flex-1 font-bold leading-tight sm:flex-none">{g.label}</span>
+                  <button
+                    type="button"
+                    onClick={() => speak(g.example)}
+                    aria-label={`Hear an example: ${g.label}`}
+                    className="shrink-0 rounded-full border border-violet-200 bg-white px-3 py-1 text-xs font-bold text-violet-800 hover:bg-violet-100"
+                  >
+                    🔊 Example
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
       </div>
 
-      <section className="flex h-[30rem] flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-md lg:h-[34rem]">
-        <p className="border-b border-stone-200 px-4 py-3 font-semibold">💬 {characterName}</p>
+      <section className="flex h-[30rem] min-h-0 flex-col overflow-hidden rounded-2xl border border-violet-100 bg-white shadow-md lg:h-auto">
+        <div className="flex items-center gap-3 border-b border-violet-100 bg-violet-50 px-4 py-3">
+          <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet-600 to-purple-500 font-black text-white">
+            {characterName[0]}
+          </span>
+          <p className="leading-tight">
+            <span className="block font-black">{characterName}</span>
+            <span className="text-xs capitalize text-indigo-700">{characterRole}</span>
+          </p>
+        </div>
         <div ref={log} className="flex flex-1 flex-col gap-3 overflow-y-auto p-4" aria-live="polite">
           {lines.map((line, i) => (
             <div
