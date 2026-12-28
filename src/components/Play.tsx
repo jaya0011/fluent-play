@@ -1,10 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Scene, type SceneName } from "./scene/Scene";
+import { Travel } from "./scene/Travel";
 
 type Props = {
   missionId: string;
+  scene: SceneName;
+  nextId?: string;
   characterName: string;
   opening: string;
   goals: { id: string; label: string }[];
@@ -37,7 +42,7 @@ function speak(text: string) {
   window.speechSynthesis.speak(line);
 }
 
-export function Play({ missionId, characterName, opening, goals, hint }: Props) {
+export function Play({ missionId, scene, nextId, characterName, opening, goals, hint }: Props) {
   const [lines, setLines] = useState<Line[]>([{ mine: false, text: opening }]);
   const [text, setText] = useState("");
   const [attemptId, setAttemptId] = useState<string>();
@@ -47,6 +52,8 @@ export function Play({ missionId, characterName, opening, goals, hint }: Props) 
   const [error, setError] = useState("");
   const [showHint, setShowHint] = useState(false);
   const [result, setResult] = useState<Result>();
+  const [travelling, setTravelling] = useState(false);
+  const router = useRouter();
 
   async function run(task: () => Promise<void>) {
     setBusy(true);
@@ -78,6 +85,9 @@ export function Play({ missionId, characterName, opening, goals, hint }: Props) 
 
   return (
     <div className="flex flex-col gap-4">
+      {travelling && nextId && <Travel to={nextId} onArrive={() => router.push(`/mission/${nextId}`)} />}
+      <Scene name={scene} goalsMet={goalsMet} done={done} />
+
       <ul className="flex flex-wrap gap-2 text-sm">
         {goals.map((g) => {
           const met = goalsMet.includes(g.id);
@@ -131,6 +141,15 @@ export function Play({ missionId, characterName, opening, goals, hint }: Props) 
               <p key={p}>{p}</p>
             ))}
           </div>
+          {nextId && (
+            <button
+              type="button"
+              onClick={() => setTravelling(true)}
+              className="rounded-full bg-green-700 px-5 py-3 font-semibold text-white"
+            >
+              Continue the journey →
+            </button>
+          )}
           <div className="flex gap-4 underline">
             <button type="button" onClick={() => window.location.reload()}>
               Play again

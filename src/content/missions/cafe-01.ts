@@ -4,7 +4,7 @@ export const orderCoffee: Mission = {
   id: "cafe-01",
   title: "Order a Coffee",
   brief: "You are at a coffee shop. The cashier is waiting for your order.",
-  art: "/art/cafe.svg",
+  scene: "cafe",
   character: { name: "Meera", role: "cashier", mood: "friendly, a bit busy" },
   opening: "Hi! What would you like to order?",
   goals: [

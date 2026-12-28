@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Play } from "@/components/Play";
@@ -18,11 +17,13 @@ export default async function MissionPage({ params }: PageProps<"/mission/[id]">
       <Link href="/" className="text-sm underline">
         Town map
       </Link>
-      <Image src={mission.art} alt="" width={800} height={450} priority unoptimized className="rounded-2xl" />
       <h1 className="text-2xl font-bold">{mission.title}</h1>
       <p className="opacity-70">{mission.brief}</p>
       <Play
+        key={mission.id}
         missionId={mission.id}
+        scene={mission.scene}
+        nextId={mission.next}
         characterName={mission.character.name}
         opening={mission.opening}
         goals={mission.goals.map(({ id, label }) => ({ id, label }))}

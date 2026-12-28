@@ -10,7 +10,9 @@ export type Mission = {
   id: string;
   title: string;
   brief: string;
-  art: string;
+  scene: "home" | "cab" | "cafe";
+  /** Mission that follows this one in the journey. */
+  next?: string;
   character: { name: string; role: string; mood: string };
   opening: string;
   goals: Goal[];

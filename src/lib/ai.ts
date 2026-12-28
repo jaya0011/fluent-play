@@ -62,7 +62,7 @@ In goalsMet, list the ids of every goal the player has achieved so far. When all
 }
 
 export async function coach(m: Mission, turns: Turn[]): Promise<Feedback> {
-  if (!client) return demoCoach(turns);
+  if (!client) return demoCoach(m, turns);
   return ask(
     Feedback,
     "medium",
@@ -79,7 +79,7 @@ function demoActor(m: Mission, turns: Turn[], goalsMet: string[]) {
   return { reply: next ? next.demoAsk : m.closing, goalsMet: met.map((g) => g.id) };
 }
 
-function demoCoach(turns: Turn[]): Feedback {
+function demoCoach(m: Mission, turns: Turn[]): Feedback {
   const lines = turns.filter((t) => t.speaker === "player").map((t) => t.text);
   const polite = lines.some((l) => /\b(please|thank|thanks)\b/i.test(l));
   return {
@@ -87,6 +87,6 @@ function demoCoach(turns: Turn[]): Feedback {
     polite,
     tips: polite
       ? []
-      : [{ said: lines[0] ?? "", better: "Can I get a coffee, please?", why: "Adding 'please' sounds friendly." }],
+      : [{ said: lines[0] ?? "", better: m.phrases[0], why: "Adding 'please' sounds friendly." }],
   };
 }

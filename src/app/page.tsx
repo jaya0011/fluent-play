@@ -9,10 +9,12 @@ export default function Home() {
         <p className="opacity-70">Play real-life moments. Speak a little better each time.</p>
       </header>
       <ul className="flex flex-col gap-3">
-        {missions.map((m) => (
+        {missions.map((m, i) => (
           <li key={m.id}>
             <Link href={`/mission/${m.id}`} className="block rounded-2xl border border-stone-300 p-4 hover:border-amber-600">
-              <p className="font-semibold">{m.title}</p>
+              <p className="font-semibold">
+                {i + 1}. {m.title}
+              </p>
               <p className="text-sm opacity-70">{m.brief}</p>
             </Link>
           </li>
