@@ -3,9 +3,9 @@ import Link from "next/link";
 import type { ArtKind, Game } from "@/lib/catalog";
 import { CardArt } from "./art/Art";
 
-export function GameCards({ games }: { games: Game[] }) {
+export function GameCards({ games, columns = "sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5" }: { games: Game[]; columns?: string }) {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
+    <ul className={`grid gap-4 ${columns}`}>
       {games.map((g) => {
         const body = (
           <>
@@ -13,6 +13,10 @@ export function GameCards({ games }: { games: Game[] }) {
               {g.art.startsWith("/") ? (
                 <div className="relative aspect-video">
                   <Image src={g.art} alt="" fill sizes="(min-width: 1280px) 20vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                </div>
+              ) : g.art === "icon" ? (
+                <div aria-hidden className="grid aspect-video place-items-center bg-gradient-to-b from-violet-300 to-sky-100 text-6xl">
+                  {g.icon}
                 </div>
               ) : (
                 <CardArt kind={g.art as ArtKind} />

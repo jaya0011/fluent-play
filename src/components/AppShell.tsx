@@ -8,7 +8,6 @@ import logo from "@/assets/logo.png";
 import { resumeMusic, setMusicLevel } from "@/lib/music";
 import { useProgress } from "@/lib/progress";
 import { useSettings, VOLUMES } from "@/lib/settings";
-import { Cat } from "./art/Art";
 
 const tabs = [
   { href: "/", label: "Home", icon: "🏠" },
@@ -85,18 +84,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Image src={logo} alt="English World" sizes="104px" loading="eager" className="h-auto w-26" />
         </Link>
         {nav}
-        <div className="mt-auto pt-4 text-center [@media(max-height:860px)]:hidden">
-          <p className="-rotate-6 font-bold italic text-indigo-900">
+        <div className="flex min-h-28 flex-1 flex-col justify-end pt-4 text-center">
+          <p className="-rotate-6 font-bold italic text-indigo-900 [@media(max-height:760px)]:hidden">
             Learn English...
             <br />
             Play &amp; Grow!
           </p>
-          <Cat className="mx-auto mt-2 w-40" />
+          <div className="relative mt-2 max-h-48 min-h-0 flex-1">
+            {/* multiply hides the picture's near-white background against the sidebar */}
+            <Image src="/art/reading-bear.webp" alt="" fill sizes="216px" className="object-contain object-bottom mix-blend-multiply" />
+          </div>
         </div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-3 px-4 pt-4 lg:px-7">
+        <header className="relative z-[1] flex items-center gap-3 px-4 pt-4 lg:px-7">
           <Link href="/" className="shrink-0 lg:hidden">
             <Image src={logo} alt="English World" sizes="66px" loading="eager" className="h-11 w-auto" />
           </Link>

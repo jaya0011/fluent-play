@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { GameCards } from "@/components/GameCards";
 import { BadgesPanel, DailyPanel, ProgressPanel, StreakPanel } from "@/components/Panels";
-import { games } from "@/lib/catalog";
+import { categoryCards } from "@/lib/catalog";
 
 export default function Home() {
   return (
@@ -45,7 +45,7 @@ export default function Home() {
             View All →
           </Link>
         </div>
-        <GameCards games={games} />
+        <GameCards games={categoryCards} />
       </section>
 
       <div className="grid gap-5 lg:grid-cols-3">
