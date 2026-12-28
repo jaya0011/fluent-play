@@ -14,7 +14,7 @@ export type Mission = {
   id: string;
   title: string;
   brief: string;
-  scene: "home" | "cab" | "cafe";
+  scene: "home" | "cab" | "cafe" | "shop" | "street" | "office" | "chat";
   /** Mission that follows this one in the journey. */
   next?: string;
   character: { name: string; role: string; mood: string };

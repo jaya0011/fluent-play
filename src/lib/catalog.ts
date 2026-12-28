@@ -1,6 +1,7 @@
+import { missions } from "@/content/missions";
 import type { Progress } from "./progress";
 
-export const MISSION_COUNT = 3;
+export const MISSION_COUNT = missions.length;
 
 export type ArtKind = "reply" | "talk" | "fix";
 
@@ -27,18 +28,18 @@ function category(slug: string, art: Game["art"], icon: string, title: string, t
 export const categories: Category[] = [
   category("real-life", "/art/coffee-shop.webp", "☕", "Real Life Simulator", "Order, ask, explore!", [
     { title: "Order a Coffee", tagline: "Get your drink at the café", href: "/mission/cafe-01" },
-    { title: "Find the Office", tagline: "Ask for directions" },
-    { title: "Buy Some Milk", tagline: "Ask the price at the shop" },
+    { title: "Find the Office", tagline: "Ask for directions", href: "/mission/street-01" },
+    { title: "Buy Some Milk", tagline: "Ask the price at the shop", href: "/mission/shop-01" },
   ]),
   category("conversations", "/art/chat-scene.webp", "👥", "Talk to Anyone", "Chat with people!", [
     { title: "Cab Ride", tagline: "Chat with your driver", href: "/mission/cab-01" },
-    { title: "Running Late", tagline: "Explain it at the office" },
+    { title: "Running Late", tagline: "Explain it at the office", href: "/mission/office-01" },
   ]),
   category("phone-calls", "/art/phone-call.webp", "📞", "Phone Call Panic", "Handle the call!", [
     { title: "Book a Cab", tagline: "Call and arrange your ride", href: "/mission/home-01" },
   ]),
   category("replies", "/art/reply-like-a-pro.webp", "💬", "Reply Like a Pro", "Smart replies!", [
-    { title: "Message from a Friend", tagline: "Send a quick reply" },
+    { title: "Message from a Friend", tagline: "Send a quick reply", href: "/mission/chat-01" },
   ]),
   category("corrections", "/art/fix-my-english.webp", "✅", "Fix My English", "Find & correct!", []),
 ];
@@ -55,7 +56,7 @@ export const categoryCards: Game[] = categories.map(({ slug, art, icon, title, t
 const talk: Game = { art: "/art/chat-scene.webp", icon: "👥", title: "Talk to Anyone", tagline: "Start conversations!", href: "/mission/cab-01" };
 const phone: Game = { art: "/art/phone-call.webp", icon: "📞", title: "Phone Call Panic", tagline: "Handle the call!", href: "/mission/home-01" };
 const coffee: Game = { art: "/art/coffee-shop.webp", icon: "☕", title: "Real Life Simulator", tagline: "Order a coffee at the café", href: "/mission/cafe-01" };
-const reply: Game = { art: "/art/reply-like-a-pro.webp", icon: "💬", title: "Reply Like a Pro", tagline: "Smart replies!" };
+const reply: Game = { art: "/art/reply-like-a-pro.webp", icon: "💬", title: "Reply Like a Pro", tagline: "Smart replies!", href: "/mission/chat-01" };
 const fix: Game = { art: "/art/fix-my-english.webp", icon: "✅", title: "Fix My English", tagline: "Find & correct!" };
 const grammar: Game = { art: "/art/grammar-quest.webp", icon: "📝", title: "Grammar Quest", tagline: "Choose the right form!" };
 const practice: Game = { art: "/art/english-practice.webp", icon: "📖", title: "English Practice", tagline: "Read, learn, repeat!", href: "/phrases" };
@@ -88,7 +89,7 @@ export const games = sections.flatMap((s) => s.games);
 
 export const badges: { icon: string; title: string; how: string; earned: (p: Progress) => boolean }[] = [
   { icon: "⭐", title: "First Step", how: "Finish one mission", earned: (p) => p.completed >= 1 },
-  { icon: "💬", title: "Talker", how: "Finish all three missions", earned: (p) => p.completed >= MISSION_COUNT },
+  { icon: "💬", title: "Talker", how: "Finish three missions", earned: (p) => p.completed >= 3 },
   { icon: "🚀", title: "Regular", how: "Play three days in a row", earned: (p) => p.streak >= 3 },
   { icon: "👑", title: "Top Learner", how: "Collect nine stars", earned: (p) => p.totalStars >= 9 },
 ];

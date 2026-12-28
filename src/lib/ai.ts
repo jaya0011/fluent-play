@@ -56,7 +56,7 @@ Write your next spoken line in short, simple English, at most two sentences. Nev
 Twist: ${m.twist}
 Goals the player is working towards:
 ${goals}
-In goalsMet, list the ids of every goal the player has achieved so far. When all are achieved, confirm the order and say goodbye.`,
+In goalsMet, list the ids of every goal the player has achieved so far. When all are achieved, wrap up naturally and say goodbye.`,
     `Conversation so far:\n${transcript(m, turns)}`,
   );
 }

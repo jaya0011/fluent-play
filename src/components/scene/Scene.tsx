@@ -1,6 +1,14 @@
 import { Cab, Road } from "./parts";
 
-export type SceneName = "home" | "cab" | "cafe";
+export type SceneName = "home" | "cab" | "cafe" | "shop" | "street" | "office" | "chat";
+
+/** Scenes that are a single picture. */
+const pictures = {
+  shop: "/art/milk-shop.svg",
+  street: "/art/london-banner.png",
+  office: "/art/phone-call.webp",
+  chat: "/art/chat-scene.webp",
+};
 
 type Props = { name: SceneName; goalsMet: string[]; done: boolean; square?: boolean };
 
@@ -16,6 +24,9 @@ export function Scene({ name, goalsMet, done, square }: Props) {
       {name === "home" && <Home done={done} />}
       {name === "cab" && <Ride done={done} />}
       {name === "cafe" && <Cafe goalsMet={goalsMet} />}
+      {name in pictures && (
+        <image href={pictures[name as keyof typeof pictures]} width="800" height="450" preserveAspectRatio="xMidYMid slice" />
+      )}
     </svg>
   );
 }
