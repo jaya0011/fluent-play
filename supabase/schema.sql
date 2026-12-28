@@ -10,3 +10,6 @@ create table if not exists public.attempts (
 
 -- RLS on with no policies: only the server (secret key) can read or write.
 alter table public.attempts enable row level security;
+
+-- Let the server role use the table through the Data API.
+grant select, insert, update on public.attempts to service_role;
