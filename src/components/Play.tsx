@@ -2,9 +2,12 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { saveStars } from "@/lib/progress";
+import { speak } from "@/lib/speak";
 import { Scene, type SceneName } from "./scene/Scene";
 import { Travel } from "./scene/Travel";
+import { MicButton } from "./MicButton";
 
 type Props = {
   missionId: string;
@@ -12,7 +15,7 @@ type Props = {
   nextId?: string;
   characterName: string;
   opening: string;
-  goals: { id: string; label: string }[];
+  goals: { id: string; label: string; example: string }[];
   hint: string;
 };
 
@@ -34,14 +37,6 @@ async function post(url: string, body: object) {
   return data;
 }
 
-function speak(text: string) {
-  if (!("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const line = new SpeechSynthesisUtterance(text);
-  line.lang = "en-IN";
-  window.speechSynthesis.speak(line);
-}
-
 export function Play({ missionId, scene, nextId, characterName, opening, goals, hint }: Props) {
   const [lines, setLines] = useState<Line[]>([{ mine: false, text: opening }]);
   const [text, setText] = useState("");
@@ -54,6 +49,13 @@ export function Play({ missionId, scene, nextId, characterName, opening, goals, 
   const [result, setResult] = useState<Result>();
   const [travelling, setTravelling] = useState(false);
   const router = useRouter();
+  const [reaction, setReaction] = useState<{ good: boolean; turn: number }>();
+  const next = goals.find((g) => !goalsMet.includes(g.id));
+  const log = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    log.current?.scrollTo({ top: log.current.scrollHeight, behavior: "smooth" });
+  }, [lines, result, error]);
 
   async function run(task: () => Promise<void>) {
     setBusy(true);
@@ -75,56 +77,74 @@ export function Play({ missionId, scene, nextId, characterName, opening, goals, 
       const data = await post("/api/turn", { missionId, attemptId, text: said });
       setLines((l) => [...l, { mine: true, text: said }, { mine: false, text: data.reply }]);
       setText("");
+      setShowHint(false);
+      setReaction({ good: data.goalsMet.length > goalsMet.length, turn: lines.length });
+      speak(data.reply);
       setAttemptId(data.attemptId);
       setGoalsMet(data.goalsMet);
       setDone(data.done);
     });
   }
 
-  const finish = () => run(async () => setResult(await post("/api/finish", { attemptId })));
+  const finish = () =>
+    run(async () => {
+      const data: Result = await post("/api/finish", { attemptId });
+      saveStars(missionId, data.stars);
+      setResult(data);
+    });
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="grid items-start gap-4 lg:grid-cols-[3fr_2fr]">
       {travelling && nextId && <Travel to={nextId} onArrive={() => router.push(`/mission/${nextId}`)} />}
-      <Scene name={scene} goalsMet={goalsMet} done={done} />
 
-      <ul className="flex flex-wrap gap-2 text-sm">
-        {goals.map((g) => {
-          const met = goalsMet.includes(g.id);
-          return (
-            <li
-              key={g.id}
-              className={`rounded-full border px-3 py-1 ${met ? "border-green-600 bg-green-100 text-green-900" : "border-stone-300"}`}
+      <div className="flex flex-col gap-3">
+        <div className="relative overflow-hidden rounded-2xl shadow-md">
+          <Scene name={scene} goalsMet={goalsMet} done={done} />
+          {reaction && (
+            <p
+              key={reaction.turn}
+              className={`anim-pop absolute left-4 top-4 rounded-full px-4 py-2 font-extrabold text-white shadow-lg ${reaction.good ? "bg-emerald-500" : "bg-orange-500"}`}
             >
-              {met ? "✓ " : ""}
-              {g.label}
-            </li>
-          );
-        })}
-      </ul>
-
-      <div className="flex flex-col gap-2" aria-live="polite">
-        {lines.map((line, i) => (
-          <div
-            key={i}
-            className={`max-w-[85%] rounded-2xl px-4 py-2 ${line.mine ? "self-end bg-amber-600 text-white" : "self-start bg-stone-100 text-stone-900"}`}
-          >
-            <p className="text-xs font-semibold opacity-70">{line.mine ? "You" : characterName}</p>
-            <p>{line.text}</p>
-            {!line.mine && (
-              <button type="button" onClick={() => speak(line.text)} className="mt-1 text-xs underline">
-                Listen
-              </button>
-            )}
-          </div>
-        ))}
+              {reaction.good ? "👍 Got it!" : "🤔 Sorry?"}
+            </p>
+          )}
+        </div>
+        <ul className="flex flex-wrap gap-2 text-sm">
+          {goals.map((g) => {
+            const met = goalsMet.includes(g.id);
+            return (
+              <li
+                key={g.id}
+                className={`rounded-full border px-3 py-1 ${met ? "border-green-600 bg-green-100 text-green-900" : "border-stone-300 bg-white"}`}
+              >
+                {met ? "✓ " : "○ "}
+                {g.label}
+              </li>
+            );
+          })}
+        </ul>
       </div>
 
-      {error && <p className="text-red-600">{error}</p>}
-
-      {result ? (
-        <section className="flex flex-col gap-3 rounded-2xl border border-stone-300 p-4">
-          <p className="text-3xl" aria-label={`${result.stars} of 3 stars`}>
+      <section className="flex h-[30rem] flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-md lg:h-[34rem]">
+        <p className="border-b border-stone-200 px-4 py-3 font-semibold">💬 {characterName}</p>
+        <div ref={log} className="flex flex-1 flex-col gap-3 overflow-y-auto p-4" aria-live="polite">
+          {lines.map((line, i) => (
+            <div
+              key={i}
+              className={`max-w-[85%] shrink-0 rounded-2xl px-4 py-2 ${line.mine ? "self-end bg-violet-600 text-white" : "self-start bg-stone-100"}`}
+            >
+              <p>{line.text}</p>
+              {!line.mine && (
+                <button type="button" onClick={() => speak(line.text)} className="mt-1 text-xs text-stone-600">
+                  🔊 Listen
+                </button>
+              )}
+            </div>
+          ))}
+          {error && <p className="text-red-600">{error}</p>}
+          {result && (
+        <section className="flex shrink-0 flex-col gap-3 rounded-2xl border border-stone-300 p-4">
+          <p className="text-3xl text-amber-500" aria-label={`${result.stars} of 3 stars`}>
             {"★".repeat(result.stars)}
             {"☆".repeat(3 - result.stars)}
           </p>
@@ -154,29 +174,44 @@ export function Play({ missionId, scene, nextId, characterName, opening, goals, 
             <button type="button" onClick={() => window.location.reload()}>
               Play again
             </button>
-            <Link href="/">Town map</Link>
+            <Link href="/">Home</Link>
           </div>
         </section>
-      ) : (
-        <>
+          )}
+        </div>
+        {!result && (
+          <div className="flex flex-col gap-2 border-t border-stone-200 p-3">
           {!done && (
             <form onSubmit={send} className="flex gap-2">
+                <MicButton onText={setText} />
               <input
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 maxLength={300}
-                placeholder="Type your reply in English"
+                placeholder="Speak or type in English"
                 aria-label="Your reply"
-                className="min-w-0 flex-1 rounded-full border border-stone-300 bg-transparent px-4 py-2"
+                className="min-w-0 flex-1 rounded-full border border-stone-300 bg-white px-4 py-3 focus:border-violet-600 focus:outline-none"
               />
-              <button disabled={busy} className="rounded-full bg-amber-600 px-5 py-2 text-white disabled:opacity-50">
+              <button disabled={busy} className="rounded-full bg-violet-600 px-6 py-3 font-semibold text-white disabled:opacity-50">
                 {busy ? "..." : "Send"}
               </button>
             </form>
           )}
-          <div className="flex justify-between text-sm">
+          {showHint && next && (
+              <div className="flex flex-col items-start gap-1 rounded-xl bg-violet-50 p-3 text-sm">
+                <p>{hint}</p>
+                <button
+                  type="button"
+                  onClick={() => setText(next.example)}
+                  className="rounded-full border border-violet-300 bg-white px-3 py-1 font-bold text-violet-800"
+                >
+                  {next.example}
+                </button>
+              </div>
+            )}
+            <div className="flex justify-between text-sm">
             <button type="button" onClick={() => setShowHint(!showHint)} className="underline">
-              {showHint ? hint : "Need a hint?"}
+              {showHint ? "Hide hint" : "💡 Need a hint?"}
             </button>
             {attemptId && (
               <button
@@ -189,8 +224,9 @@ export function Play({ missionId, scene, nextId, characterName, opening, goals, 
               </button>
             )}
           </div>
-        </>
-      )}
+          </div>
+        )}
+      </section>
     </div>
   );
 }

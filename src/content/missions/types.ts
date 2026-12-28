@@ -4,6 +4,10 @@ export type Goal = {
   /** Used by the scripted demo actor when no AI key is set. */
   keywords: RegExp;
   demoAsk: string;
+  /** A reply the player can copy when stuck. */
+  example: string;
+  /** Any answer counts when the character has just asked for this (names, places). */
+  openAnswer?: boolean;
 };
 
 export type Mission = {

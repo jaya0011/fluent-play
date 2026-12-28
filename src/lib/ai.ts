@@ -74,9 +74,15 @@ Judge only the Player lines. "clear" means a real ${m.character.role} would unde
 
 function demoActor(m: Mission, turns: Turn[], goalsMet: string[]) {
   const said = turns.at(-1)?.text ?? "";
-  const met = m.goals.filter((g) => goalsMet.includes(g.id) || g.keywords.test(said));
+  const asked = turns.at(-2)?.text ?? "";
+  const met = m.goals.filter(
+    (g) => goalsMet.includes(g.id) || g.keywords.test(said) || (g.openAnswer && asked === g.demoAsk),
+  );
   const next = m.goals.find((g) => !met.includes(g));
-  return { reply: next ? next.demoAsk : m.closing, goalsMet: met.map((g) => g.id) };
+  let reply = next ? next.demoAsk : m.closing;
+  // Never repeat the same question word for word: show a way to answer it.
+  if (next && asked.endsWith(next.demoAsk)) reply = `Sorry, I didn't get that. You can say: "${next.example}"`;
+  return { reply, goalsMet: met.map((g) => g.id) };
 }
 
 function demoCoach(m: Mission, turns: Turn[]): Feedback {

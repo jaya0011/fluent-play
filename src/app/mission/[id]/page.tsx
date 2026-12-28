@@ -13,12 +13,14 @@ export default async function MissionPage({ params }: PageProps<"/mission/[id]">
   if (!mission) notFound();
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-col gap-4 p-4">
-      <Link href="/" className="text-sm underline">
-        Town map
-      </Link>
-      <h1 className="text-2xl font-bold">{mission.title}</h1>
-      <p className="opacity-70">{mission.brief}</p>
+    <div className="flex flex-col gap-4">
+      <div>
+        <Link href="/" className="text-sm text-stone-600 hover:underline">
+          ← Home
+        </Link>
+        <h1 className="text-2xl font-bold">{mission.title}</h1>
+        <p className="text-stone-600">{mission.brief}</p>
+      </div>
       <Play
         key={mission.id}
         missionId={mission.id}
@@ -26,9 +28,9 @@ export default async function MissionPage({ params }: PageProps<"/mission/[id]">
         nextId={mission.next}
         characterName={mission.character.name}
         opening={mission.opening}
-        goals={mission.goals.map(({ id, label }) => ({ id, label }))}
+        goals={mission.goals.map(({ id, label, example }) => ({ id, label, example }))}
         hint={mission.hintHindi}
       />
-    </main>
+    </div>
   );
 }

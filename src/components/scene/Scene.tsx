@@ -2,11 +2,17 @@ import { Cab, Person, Road } from "./parts";
 
 export type SceneName = "home" | "cab" | "cafe";
 
-type Props = { name: SceneName; goalsMet: string[]; done: boolean };
+type Props = { name: SceneName; goalsMet: string[]; done: boolean; square?: boolean };
 
-export function Scene({ name, goalsMet, done }: Props) {
+export function Scene({ name, goalsMet, done, square }: Props) {
   return (
-    <svg viewBox="0 0 800 450" role="img" aria-label={`${name} scene`} className="w-full rounded-2xl">
+    <svg
+      viewBox="0 0 800 450"
+      role="img"
+      aria-label={`${name} scene`}
+      preserveAspectRatio="xMidYMid slice"
+      className={`block w-full ${square ? "aspect-video" : "rounded-2xl"}`}
+    >
       {name === "home" && <Home done={done} />}
       {name === "cab" && <Ride done={done} />}
       {name === "cafe" && <Cafe goalsMet={goalsMet} />}
@@ -32,6 +38,16 @@ function Home({ done }: { done: boolean }) {
       </svg>
       <path d="M430 60h300v220h-300zM580 60v220" fill="none" stroke="#8a5a3b" strokeWidth="10" />
       <rect y="360" width="800" height="90" fill="#a86b42" />
+      {/* clock, picture, lamp and plant */}
+      <circle cx="350" cy="90" r="34" fill="#fff" stroke="#8a5a3b" strokeWidth="6" />
+      <path d="M350 70v20l14 10" fill="none" stroke="#3b2418" strokeWidth="5" strokeLinecap="round" />
+      <rect x="70" y="70" width="120" height="85" rx="6" fill="#bfe3f5" stroke="#8a5a3b" strokeWidth="6" />
+      <path d="M76 150l34-40 26 26 20-18 28 32z" fill="#4f7a5a" />
+      <path d="M70 360V250" stroke="#5b4636" strokeWidth="7" />
+      <path d="M40 255l14-45h32l14 45z" fill="#ffd166" />
+      <path d="M760 362q-50-30-25-95 22 30 25 60 5-55 35-75 8 70-35 110z" fill="#4f7a5a" />
+      <path d="M735 350h50l-8 45h-34z" fill="#c2603f" />
+      <ellipse cx="300" cy="412" rx="220" ry="26" fill="#d9825f" />
       <Person x={220} y={230} shirt="#d9822b" />
       <g transform="translate(300 270)">
         <g className={done ? undefined : "anim-ring"}>
