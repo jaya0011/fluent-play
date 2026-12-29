@@ -14,7 +14,9 @@ export type Mission = {
   id: string;
   title: string;
   brief: string;
-  scene: "home" | "cab" | "cafe" | "shop" | "street" | "office" | "chat";
+  scene: "home" | "cab" | "cafe" | "shop" | "street" | "office" | "chat" | "restaurant" | "clinic" | "station" | "meeting";
+  /** 1 is the easiest. */
+  level: 1 | 2 | 3;
   /** Mission that follows this one in the journey. */
   next?: string;
   character: { name: string; role: string; mood: string };

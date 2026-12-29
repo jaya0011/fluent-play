@@ -52,7 +52,8 @@ export async function actorTurn(m: Mission, turns: Turn[], goalsMet: string[]) {
     ActorReply,
     "low",
     `This is an English speaking practice game for Hindi speakers. You play ${m.character.name}, a ${m.character.role} who is ${m.character.mood}.
-Write your next spoken line in short, simple English, at most two sentences. Never correct the player's grammar; this is a real conversation. If the meaning is unclear, ask as a real ${m.character.role} would. If the player goes off topic, steer back politely.
+Write your next spoken line in simple English, two or three short sentences. ${m.level === 1 ? "Use very easy words." : m.level === 3 ? "Speak naturally, and ask for more detail when an answer is thin." : ""}
+Make it a real conversation: react to what the player said, then move on with one follow-up question. Lead towards one unmet goal at a time. Never correct the player's grammar; this is a real conversation. If the meaning is unclear, ask as a real ${m.character.role} would. If the player goes off topic, steer back politely.
 Twist: ${m.twist}
 Goals the player is working towards:
 ${goals}

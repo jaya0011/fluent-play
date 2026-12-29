@@ -12,6 +12,7 @@ import { useSettings, VOLUMES } from "@/lib/settings";
 const tabs = [
   { href: "/", label: "Home", icon: "🏠" },
   { href: "/games", label: "Games", icon: "🎮" },
+  { href: "/levels", label: "Levels", icon: "🪜" },
   { href: "/phrases", label: "Learn", icon: "📘" },
   { href: "/progress", label: "Progress", icon: "📊" },
   { href: "/achievements", label: "Achievements", icon: "🏆" },
@@ -45,7 +46,7 @@ function ActiveTabs() {
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const { streak, level, name } = useProgress();
+  const { streak, xp, name } = useProgress();
   const { avatar, music } = useSettings();
   const router = useRouter();
 
@@ -114,7 +115,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <p className="ml-auto hidden rounded-full border border-orange-200 bg-orange-50 px-4 py-2 font-bold text-indigo-950 sm:block">
             🔥 {streak} Day Streak
           </p>
-          <p className="rounded-full bg-gradient-to-r from-violet-600 to-purple-500 px-4 py-2 font-bold text-white">⭐ Lv. {level}</p>
+          <p className="rounded-full bg-gradient-to-r from-violet-600 to-purple-500 px-4 py-2 font-bold text-white">⭐ {xp} XP</p>
           <Link
             href="/profile"
             aria-label="Your profile"

@@ -46,7 +46,7 @@ export function Profile() {
   const p = useProgress();
   const s = useSettings();
   const stats = [
-    { icon: "⭐", value: p.level, label: "Level" },
+    { icon: "⭐", value: p.level, label: "Rank" },
     { icon: "⚡", value: p.xp, label: "XP" },
     { icon: "🌟", value: p.totalStars, label: "Stars" },
     { icon: "🔥", value: p.streak, label: "Day streak" },

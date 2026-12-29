@@ -39,7 +39,7 @@ export function PhraseList({ groups }: { groups: Group[] }) {
             <section key={g.id} className="flex flex-col gap-3 rounded-3xl border border-violet-100 bg-white/90 p-4 shadow-md shadow-violet-100">
               <div className="flex items-center gap-4">
                 <div className="relative aspect-[3/2] w-32 shrink-0 overflow-hidden rounded-2xl 2xl:w-48">
-                  <Image src={`/art/mission-${g.id}.webp`} alt="" fill sizes="192px" className="object-cover" />
+                  <Image src={`/art/missions/${g.id}.webp`} alt="" fill sizes="192px" className="object-cover" />
                 </div>
                 <div className="min-w-0">
                   <h2 className="text-xl font-black leading-tight">{g.title}</h2>

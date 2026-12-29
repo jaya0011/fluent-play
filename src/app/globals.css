@@ -19,32 +19,9 @@ body {
   font-family: var(--font-geist-sans), Arial, sans-serif;
 }
 
-/* Scene animation */
-@keyframes scroll { to { transform: translateX(-800px); } }
-@keyframes lane { to { stroke-dashoffset: -100; } }
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes bounce-car { 50% { transform: translateY(-4px); } }
-@keyframes drive { from { transform: translateX(-260px); } to { transform: translateX(800px); } }
-@keyframes arrive { from { transform: translateX(320px); } }
-@keyframes ring { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
+/* The "Got it!" badge over the scene */
 @keyframes pop { from { transform: scale(0); } 70% { transform: scale(1.2); } }
-@keyframes steam { 50% { opacity: 0.2; transform: translateY(-8px); } }
-@keyframes blink { 0%, 92%, 100% { opacity: 1; } 95% { opacity: 0; } }
-
-.anim-scroll-slow { animation: scroll 9s linear infinite; }
-.anim-lane { animation: lane 0.5s linear infinite; }
-.anim-wheel { animation: spin 0.6s linear infinite; }
-.anim-bounce { animation: bounce-car 0.4s ease-in-out infinite; }
-.anim-drive { animation: drive 4s linear forwards; }
-.anim-arrive { animation: arrive 1.5s ease-out both; }
-.anim-ring { animation: ring 0.5s linear infinite; }
 .anim-pop { animation: pop 0.5s ease-out; }
-.anim-steam { animation: steam 2s ease-in-out infinite; }
-.anim-blink { animation: blink 4s infinite; }
-.anim-stopped .anim-scroll-slow,
-.anim-stopped .anim-lane,
-.anim-stopped .anim-wheel,
-.anim-stopped .anim-bounce { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
   [class*="anim-"] { animation: none !important; }

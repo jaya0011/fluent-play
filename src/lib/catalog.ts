@@ -17,7 +17,7 @@ export type Game = {
 
 export type Category = Omit<Game, "href"> & { slug: string; games: Game[] };
 
-type Entry = { title: string; tagline: string; href?: string };
+type Entry = { title: string; tagline: string; href?: string; art?: Game["art"] };
 
 /** A game takes its picture and icon from its type. */
 function category(slug: string, art: Game["art"], icon: string, title: string, tagline: string, entries: Entry[]): Category {
@@ -30,10 +30,18 @@ export const categories: Category[] = [
     { title: "Order a Coffee", tagline: "Get your drink at the café", href: "/mission/cafe-01" },
     { title: "Find the Office", tagline: "Ask for directions", href: "/mission/street-01" },
     { title: "Buy Some Milk", tagline: "Ask the price at the shop", href: "/mission/shop-01" },
+    { title: "Dinner for Two", tagline: "Order at a restaurant", href: "/mission/dinner-01", art: "/art/missions/dinner-01.webp" },
+    { title: "Visit the Doctor", tagline: "Explain how you feel", href: "/mission/doctor-01", art: "/art/missions/doctor-01.webp" },
+    { title: "Buy a Train Ticket", tagline: "Book your journey", href: "/mission/ticket-01", art: "/art/missions/ticket-01.webp" },
+    { title: "Return a Damaged Item", tagline: "Ask for an exchange", href: "/mission/return-01", art: "/art/missions/return-01.webp" },
+    { title: "The Wrong Order", tagline: "Fix it politely", href: "/mission/wrong-01", art: "/art/missions/wrong-01.webp" },
+    { title: "Report a Lost Bag", tagline: "Get help at the station", href: "/mission/lostbag-01", art: "/art/missions/lostbag-01.webp" },
   ]),
   category("conversations", "/art/chat-scene.webp", "👥", "Talk to Anyone", "Chat with people!", [
     { title: "Cab Ride", tagline: "Chat with your driver", href: "/mission/cab-01" },
     { title: "Running Late", tagline: "Explain it at the office", href: "/mission/office-01" },
+    { title: "Job Interview", tagline: "Answer with confidence", href: "/mission/interview-01", art: "/art/missions/interview-01.webp" },
+    { title: "Calm an Unhappy Client", tagline: "Keep their trust", href: "/mission/client-01", art: "/art/missions/client-01.webp" },
   ]),
   category("phone-calls", "/art/phone-call.webp", "📞", "Phone Call Panic", "Handle the call!", [
     { title: "Book a Cab", tagline: "Call and arrange your ride", href: "/mission/home-01" },

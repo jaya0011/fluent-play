@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { LevelGate } from "@/components/Levels";
 import { Play } from "@/components/Play";
 import { getMission, missions } from "@/content/missions";
 import { categories } from "@/lib/catalog";
+import { levelInfo } from "@/lib/levels";
 
 export function generateStaticParams() {
   return missions.map((m) => ({ id: m.id }));
@@ -25,21 +27,29 @@ export default async function MissionPage({ params }: PageProps<"/mission/[id]">
           ←
         </Link>
         <div className="min-w-0">
-          <h1 className="text-2xl font-black leading-tight">{mission.title}</h1>
+          <h1 className="text-2xl font-black leading-tight">
+            {mission.title}
+            <span className="ml-3 inline-block rounded-full bg-violet-100 px-3 py-1 align-middle text-xs font-bold text-violet-800">
+              {levelInfo(mission.level).icon} Level {mission.level}: {levelInfo(mission.level).name}
+            </span>
+          </h1>
           <p className="text-sm text-indigo-800">{mission.brief}</p>
         </div>
       </div>
-      <Play
-        key={mission.id}
-        missionId={mission.id}
-        scene={mission.scene}
-        nextId={mission.next}
-        characterName={mission.character.name}
-        characterRole={mission.character.role}
-        opening={mission.opening}
-        goals={mission.goals.map(({ id, label, example }) => ({ id, label, example }))}
-        hint={mission.hintHindi}
-      />
+      <LevelGate key={mission.id} level={mission.level}>
+        <Play
+          key={mission.id}
+          missionId={mission.id}
+          scene={mission.scene}
+          nextId={mission.next}
+          characterName={mission.character.name}
+          characterRole={mission.character.role}
+          opening={mission.opening}
+          goals={mission.goals.map(({ id, label, example }) => ({ id, label, example }))}
+          hint={mission.hintHindi}
+          examples={mission.level < 3}
+        />
+      </LevelGate>
     </div>
   );
 }

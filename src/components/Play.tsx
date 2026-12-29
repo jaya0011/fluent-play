@@ -18,6 +18,8 @@ type Props = {
   opening: string;
   goals: { id: string; label: string; example: string }[];
   hint: string;
+  /** Offer a sample sentence beside each goal. */
+  examples: boolean;
 };
 
 type Line = { mine: boolean; text: string };
@@ -38,7 +40,7 @@ async function post(url: string, body: object) {
   return data;
 }
 
-export function Play({ missionId, scene, nextId, characterName, characterRole, opening, goals, hint }: Props) {
+export function Play({ missionId, scene, nextId, characterName, characterRole, opening, goals, hint, examples }: Props) {
   const [lines, setLines] = useState<Line[]>([{ mine: false, text: opening }]);
   const [text, setText] = useState("");
   const [attemptId, setAttemptId] = useState<string>();
@@ -95,16 +97,16 @@ export function Play({ missionId, scene, nextId, characterName, characterRole, o
     });
 
   return (
-    <div className="grid gap-4 lg:h-[calc(100dvh-11rem)] lg:min-h-[35rem] lg:grid-cols-[3fr_2fr] lg:grid-rows-[minmax(0,1fr)]">
+    <div className="grid gap-4 lg:h-[calc(100dvh-11rem)] lg:min-h-[35rem] lg:grid-cols-[11fr_9fr] lg:grid-rows-[minmax(0,1fr)]">
       {travelling && nextId && <Travel to={nextId} onArrive={() => router.push(`/mission/${nextId}`)} />}
 
       <div className="flex min-h-0 flex-col gap-3 lg:overflow-y-auto">
         <div className="relative shrink-0 overflow-hidden rounded-2xl shadow-md">
-          <Scene name={scene} goalsMet={goalsMet} done={done} />
+          <Scene name={scene} goalsMet={goalsMet} done={done} reaction={reaction} character={characterName} />
           {reaction && (
             <p
               key={reaction.turn}
-              className={`anim-pop absolute left-4 top-4 rounded-full px-4 py-2 font-extrabold text-white shadow-lg ${reaction.good ? "bg-emerald-500" : "bg-orange-500"}`}
+              className={`anim-pop pointer-events-none absolute left-4 top-4 rounded-full px-4 py-2 font-extrabold text-white shadow-lg ${reaction.good ? "bg-emerald-500" : "bg-orange-500"}`}
             >
               {reaction.good ? "👍 Got it!" : "🤔 Sorry?"}
             </p>
@@ -117,26 +119,26 @@ export function Play({ missionId, scene, nextId, characterName, characterRole, o
               {goalsMet.length} of {goals.length} done
             </p>
           </div>
-          <ol className="flex flex-1 flex-col gap-2 sm:flex-row">
+          <ol className="grid flex-1 gap-2 sm:grid-cols-2">
             {goals.map((g, i) => {
               const met = goalsMet.includes(g.id);
               return (
                 <li
                   key={g.id}
-                  className={`flex flex-1 items-center gap-3 rounded-xl border px-3 py-2 sm:flex-col sm:justify-center sm:gap-2 sm:text-center ${met ? "border-emerald-300 bg-emerald-50 text-emerald-900" : "border-violet-100 bg-violet-50/60"}`}
+                  className={`flex items-center gap-3 rounded-xl border px-3 py-2 ${met ? "border-emerald-300 bg-emerald-50 text-emerald-900" : "border-violet-100 bg-violet-50/60"}`}
                 >
                   <span className={`grid size-8 shrink-0 place-items-center rounded-full text-sm font-black text-white ${met ? "bg-emerald-500" : "bg-violet-500"}`}>
                     {met ? "✓" : i + 1}
                   </span>
-                  <span className="min-w-0 flex-1 font-bold leading-tight sm:flex-none">{g.label}</span>
-                  <button
+                  <span className="min-w-0 flex-1 text-sm font-bold leading-tight">{g.label}</span>
+                  {examples && <button
                     type="button"
                     onClick={() => speak(g.example)}
                     aria-label={`Hear an example: ${g.label}`}
                     className="shrink-0 rounded-full border border-violet-200 bg-white px-3 py-1 text-xs font-bold text-violet-800 hover:bg-violet-100"
                   >
                     🔊 Example
-                  </button>
+                  </button>}
                 </li>
               );
             })}
